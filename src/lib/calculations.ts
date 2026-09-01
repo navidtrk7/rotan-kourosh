@@ -46,11 +46,7 @@ export function getDisplayStatus(
 ): TransformationAction["status"] | "overdue" {
   if (action.status === "done") return "done";
 
-  if (
-    action.dueDate &&
-    new Date(action.dueDate) < new Date() &&
-    action.status !== "done"
-  ) {
+  if (action.dueDate && new Date(action.dueDate) < new Date()) {
     return "overdue";
   }
 

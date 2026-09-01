@@ -1,36 +1,114 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# پلتفرم مدیریت تحول باشگاه کوروش (سنتی → مدرن)
 
-## Getting Started
+یک وب‌اپلیکیشن مدیریتی فارسی، راست‌چین (RTL) و بصری‌محور بر پایه **Next.js App Router**، **TypeScript**، **Tailwind CSS**، **React Flow**، **Recharts** و **Motion** برای نمایش وضعیت گذار باشگاه کوروش از عملیات سنتی به ساختار مدرن و مستند.
 
-First, run the development server:
+---
 
+## 🚀 نحوه نصب و اجرا
+
+### پیش‌نیازها
+- **Node.js** نسخه ۲۰ یا بالاتر
+- **npm** یا **pnpm** یا **yarn**
+
+### مراحل اجرا
+
+۱. رفتن به دایرکتوری پروژه:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd "kourosh-club"
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+۲. نصب وابستگی‌ها (در صورت نیاز):
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+۳. اجرای سرور توسعه:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+۴. باز کردن در مرورگر:
+```
+http://localhost:3000
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🗂 معماری صفحات و مسیرها (Sitemap)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| مسیر | عنوان صفحه | توضیحات |
+|---|---|---|
+| `/` | داشبورد اصلی | نمایش کلان درصد تحول، کارت‌های KPI، وضعیت بلوغ واحدها و دسترسی سریع |
+| `/org-chart` | چارت سازمانی تعاملی | نمودار درختی سازمانی با React Flow، قابلیت زوم، پنل کناری نقش و سوئیچ نما |
+| `/roles` | فهرست نقش‌ها | گرید کارت‌های ۱۳ نقش سازمانی با فیلتر واحد سازمانی و انیمیشن |
+| `/roles/[roleId]` | جزئیات هر نقش | ۴ تب تفکیک‌شده: شرح وظایف، شاخص‌های عملکرد (KPI)، حدود اختیارات و جایگاه سازمانی |
+| `/raci` | ماتریس RACI | جدول تعاملی ماتریس مسئولیت‌ها با فیلتر دسته‌بندی و هایلایت ستون نقش انتخابی |
+| `/workflows` | کاتالوگ ورکفلوها | ۲۴ ورکفلوی عملیاتی در ۳ گروه رنگی (عضو و درآمد، عملیات، پشتیبانی) با سطوح ریسک |
+| `/workflows/[flowId]` | دیاگرام ورکفلو | دیاگرام تعاملی با ۳ نمای **فلوچارت (Flow)**، **Swimlane** و **داستانی (Story)** همراه با دکمه Play انیمیشن |
+| `/process-map` | معماری فرایندها | ساختار ۳ سطحی L0 → L1 → L2 همراه با شاخص‌های بلوغ فرایندی |
+| `/checklists` | چکلیست‌های عملیاتی | چکلیست‌های بازگشایی، حین شیفت، بستن و هفتگی با نوارهای پیشرفت زنده و هشدار اقلام بحرانی |
+| `/transformation` | نقشه راه تحول | تایم‌لاین فازهای گذار (۰ تا ۳) و ماتریس بلوغ ۵ بعدی واحدها |
+| `/actions` | اقدامات تحول | فهرست و وضعیت اقدامات، مسئولین، موعدها، موانع و کشوی شواهد انجام |
+| `/kpi` | داشبورد شاخص‌ها | نمودارهای بصری Recharts برای درآمد، جذب، نگهداشت، NPS و کیفیت عملیات |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 🧩 قابلیت‌های کلیدی رابط کاربری
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- 🎨 **راست‌چین کامل (RTL) و تایپوگرافی وزیرمتن (Vazirmatn)** بدون وابستگی به سرویس‌های خارجی
+- 🌓 **حالت روشن و تاریک (Dark / Light Mode)** با پالت رنگی استاندارد سازمانی
+- 🔍 **پالت فرمان سراسری (Command Palette)** با میانبر `⌘K` یا `Ctrl+K`
+- 👤 **تغییردهنده نقش کاربری (Role Switcher)** برای شبیه‌سازی دسترسی مدیر ارشد، مدیر واحد و کارمند
+- 🔀 **انتخابگر نمای As-Is / To-Be / Compare** در صفحات تحول، چارت و ورکفلوها
+- 📊 **محاسبه پویا و وزنی درصد پیشرفت** از روی اقدامات و شواهد بدون مقادیر ثابت
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 🛠 نحوه افزودن نقش یا ورکفلوی جدید
+
+### ۱. افزودن نقش جدید
+فایل `src/data/roles.ts` را باز کرده و یک شیء جدید مطابق اینترفیس `Role` اضافه کنید:
+```typescript
+{
+  id: "role-new",
+  title: "عنوان نقش جدید",
+  code: "NEW",
+  department: "sales", // sales | operations | training | finance | marketing
+  reportsTo: "role-em",
+  purpose: "هدف اصلی شغل",
+  responsibilities: ["وظیفه ۱", "وظیفه ۲"],
+  kpis: [{ label: "شاخص اول", target: "≥ ۸۰٪" }],
+  authorityLevel: "medium", // low | medium | high
+  icon: "User",
+}
+```
+
+### ۲. افزودن ورکفلوی جدید
+فایل `src/data/workflows.ts` را باز کرده و ورکفلو را اضافه کنید:
+```typescript
+{
+  id: "OW-25",
+  title: "عنوان ورکفلو",
+  category: "daily-ops", // member-revenue | daily-ops | support-control
+  ownerRoleId: "role-om",
+  purpose: "هدف فرایند",
+  trigger: "رویداد آغاز",
+  finalOutput: "خروجی نهایی",
+  riskLevel: "medium", // critical | high | medium | low
+  maturityScore: 40,
+  steps: [
+    {
+      id: "OW25-S1",
+      order: 0,
+      title: "مرحله اول",
+      ownerRoleId: "role-om",
+      input: "ورودی",
+      output: "خروجی",
+      type: "start",
+      nextStepIds: ["OW25-S2"]
+    },
+    // ... سایر مراحل
+  ]
+}
+```
+سپس ردیف متناظر را در `src/data/raci.ts` نیز وارد نمایید.

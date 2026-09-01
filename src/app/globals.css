@@ -1,26 +1,235 @@
 @import "tailwindcss";
+@import "vazirmatn/Vazirmatn-font-face.css";
 
+/* === Design Tokens === */
+@theme {
+  --color-brand-50: #eef7f4;
+  --color-brand-100: #d5ede4;
+  --color-brand-200: #ade0cc;
+  --color-brand-300: #78ccae;
+  --color-brand-400: #4ab38d;
+  --color-brand-500: #2d9471;
+  --color-brand-600: #20785c;
+  --color-brand-700: #1c614c;
+  --color-brand-800: #1a4d3e;
+  --color-brand-900: #174034;
+  --color-brand-950: #0b241e;
+
+  --color-surface-50: #f8fafc;
+  --color-surface-100: #f1f5f9;
+  --color-surface-200: #e2e8f0;
+  --color-surface-300: #cbd5e1;
+  --color-surface-400: #94a3b8;
+  --color-surface-500: #64748b;
+  --color-surface-600: #475569;
+  --color-surface-700: #334155;
+  --color-surface-800: #1e293b;
+  --color-surface-900: #0f172a;
+  --color-surface-950: #020617;
+
+  --color-success: #16a34a;
+  --color-warning: #ca8a04;
+  --color-danger: #dc2626;
+  --color-info: #2563eb;
+  --color-muted: #94a3b8;
+
+  --font-vazir: "Vazirmatn", system-ui, sans-serif;
+}
+
+/* === Base Styles === */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --sidebar-width: 260px;
+  --header-height: 64px;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root.dark {
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  direction: rtl;
+  font-family: var(--font-vazir);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-vazir);
+  background-color: var(--color-surface-50);
+  color: var(--color-surface-900);
+  min-height: 100vh;
+}
+
+:root.dark body {
+  background-color: var(--color-surface-900);
+  color: var(--color-surface-100);
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-300);
+  border-radius: 3px;
+}
+
+:root.dark ::-webkit-scrollbar-thumb {
+  background: var(--color-surface-600);
+}
+
+/* === Focus States === */
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+/* === Reduced Motion === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* === Layout === */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 40;
+  background-color: white;
+  border-inline-end: 1px solid var(--color-surface-200);
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+}
+
+:root.dark .app-sidebar {
+  background-color: var(--color-surface-800);
+  border-inline-end-color: var(--color-surface-700);
+}
+
+.app-main {
+  margin-inline-start: var(--sidebar-width);
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 1023px) {
+  .app-sidebar {
+    transform: translateX(100%);
+  }
+
+  .app-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .app-main {
+    margin-inline-start: 0;
+  }
+}
+
+/* === React Flow RTL fixes === */
+.react-flow {
+  direction: ltr;
+}
+
+.react-flow .react-flow__node {
+  direction: rtl;
+}
+
+/* === Animated Flow Edge === */
+.react-flow__edge-path {
+  stroke-dasharray: 5;
+  animation: flowDash 1s linear infinite;
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+/* === RACI Badge Colors === */
+.raci-A {
+  background-color: #7c3aed;
+  color: white;
+}
+.raci-R {
+  background-color: #2563eb;
+  color: white;
+}
+.raci-C {
+  background-color: #ca8a04;
+  color: white;
+}
+.raci-I {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+:root.dark .raci-I {
+  background-color: #334155;
+  color: #94a3b8;
+}
+
+/* === Card hover effects === */
+.card-hover {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card-hover:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+:root.dark .card-hover:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* === Pulse animation for critical items === */
+@keyframes subtlePulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.pulse-critical {
+  animation: subtlePulse 2s ease-in-out infinite;
+}
+
+/* === Progress ring animation === */
+@keyframes progressFill {
+  from {
+    stroke-dashoffset: var(--circumference);
+  }
+  to {
+    stroke-dashoffset: var(--offset);
+  }
+}
+
+.progress-ring-circle {
+  animation: progressFill 1.2s ease-out forwards;
 }
