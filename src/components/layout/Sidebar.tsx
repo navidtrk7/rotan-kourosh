@@ -59,7 +59,7 @@ export default function Sidebar() {
             </div>
             <div>
               <h1 className="text-sm font-bold text-surface-900 dark:text-surface-100">باشگاه کوروش</h1>
-              <p className="text-[10px] text-surface-500">مدیریت تحول</p>
+              <p className="text-[10px] text-surface-600 dark:text-surface-300">مدیریت تحول</p>
             </div>
           </Link>
           <button
@@ -88,7 +88,7 @@ export default function Sidebar() {
                   "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors duration-150",
                   isActive
                     ? "bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-400"
-                    : "text-surface-600 hover:bg-surface-100 hover:text-surface-900 dark:text-surface-400 dark:hover:bg-surface-800 dark:hover:text-surface-100"
+                    : "text-surface-700 hover:bg-surface-100 hover:text-surface-900 dark:text-surface-300 dark:hover:bg-surface-700 dark:hover:text-white"
                 )}
                 aria-current={isActive ? "page" : undefined}
               >
@@ -108,7 +108,7 @@ export default function Sidebar() {
             <Home className="w-3.5 h-3.5" />
             <span>صفحه معرفی پروژه (لندینگ)</span>
           </Link>
-          <p className="text-[11px] text-surface-400 text-center">
+          <p className="text-[11px] text-surface-500 dark:text-surface-400 text-center">
             نسخه ۱.۰ — MVP داخلی
           </p>
         </div>

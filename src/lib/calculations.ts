@@ -39,14 +39,54 @@ export function calculateDepartmentProgress(
 }
 
 /**
+ * پارس ایمن تاریخ ISO (جلوگیری از تفسیر اشتباه تاریخ‌های شمسی 13xx/14xx به‌عنوان میلادی)
+ */
+export function parseSafeIsoDate(dateStr?: string): Date | null {
+  if (!dateStr) return null;
+  const trimmed = dateStr.trim();
+  const isoMatch = /^(\d{4})-(\d{2})-(\d{2})/.exec(trimmed);
+  if (!isoMatch) return null;
+
+  const year = Number(isoMatch[1]);
+  const month = Number(isoMatch[2]);
+  const day = Number(isoMatch[3]);
+  if (year < 1900 || month < 1 || month > 12 || day < 1 || day > 31) {
+    return null;
+  }
+
+  const parsed = new Date(year, month - 1, day, 23, 59, 59, 999);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
+/**
+ * نمایش تاریخ به فرمت فارسی/شمسی (در صورت ISO بودن)
+ */
+export function formatPersianDate(dateStr?: string): string {
+  if (!dateStr) return "—";
+  const parsed = parseSafeIsoDate(dateStr);
+  if (!parsed) return dateStr;
+  try {
+    return new Intl.DateTimeFormat("fa-IR", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(parsed);
+  } catch {
+    return dateStr;
+  }
+}
+
+/**
  * تشخیص وضعیت نمایشی اقدام
  */
 export function getDisplayStatus(
-  action: TransformationAction
+  action: TransformationAction,
+  now: Date = new Date()
 ): TransformationAction["status"] | "overdue" {
   if (action.status === "done") return "done";
 
-  if (action.dueDate && new Date(action.dueDate) < new Date()) {
+  const due = parseSafeIsoDate(action.dueDate);
+  if (due && due < now) {
     return "overdue";
   }
 
@@ -75,7 +115,7 @@ export function isMissingEvidence(action: TransformationAction): boolean {
 }
 
 /**
- * اعتبارسنجی RACI: هر فرایند باید دقیقاً یک Accountable داشته باشد
+ * اعتبارسنجی RACI: هر فرایند باید دقیقاً یک Accountable (A یا A/R) داشته باشد
  */
 export function validateRaciAccountable(entry: RaciEntry): {
   valid: boolean;
@@ -83,7 +123,7 @@ export function validateRaciAccountable(entry: RaciEntry): {
   accountableRoles: string[];
 } {
   const accountableRoles = Object.entries(entry.assignments)
-    .filter(([, value]) => value === "A")
+    .filter(([, value]) => value === "A" || value === "A/R")
     .map(([key]) => key);
 
   return {

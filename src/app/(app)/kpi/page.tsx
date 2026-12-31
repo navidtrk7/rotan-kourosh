@@ -59,7 +59,7 @@ export default function KpiPage() {
             <TrendingUp className="w-6 h-6 text-brand-600" />
             داشبورد شاخص‌های کلیدی عملکرد (KPI)
           </h1>
-          <p className="text-sm text-surface-500 mt-1">
+          <p className="text-sm text-surface-600 dark:text-surface-300 mt-1">
             پایش مستمر شاخص‌های رشد، مالی، نگهداشت اعضا و کیفیت عملیات
           </p>
         </div>
@@ -69,8 +69,8 @@ export default function KpiPage() {
             onClick={() => setTimeRange("monthly")}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
               timeRange === "monthly"
-                ? "bg-white dark:bg-surface-700 text-brand-600 dark:text-brand-400 shadow-sm"
-                : "text-surface-500"
+                ? "bg-white dark:bg-surface-700 text-brand-700 dark:text-brand-300 shadow-sm"
+                : "text-surface-600 dark:text-surface-300 hover:text-surface-900 dark:hover:text-white"
             }`}
           >
             شش ماه اخیر
@@ -79,8 +79,8 @@ export default function KpiPage() {
             onClick={() => setTimeRange("weekly")}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
               timeRange === "weekly"
-                ? "bg-white dark:bg-surface-700 text-brand-600 dark:text-brand-400 shadow-sm"
-                : "text-surface-500"
+                ? "bg-white dark:bg-surface-700 text-brand-700 dark:text-brand-300 shadow-sm"
+                : "text-surface-600 dark:text-surface-300 hover:text-surface-900 dark:hover:text-white"
             }`}
           >
             هفتگی
@@ -98,10 +98,10 @@ export default function KpiPage() {
           <div className="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-950 flex items-center justify-center text-brand-600">
             <Users className="w-5 h-5" />
           </div>
-          <span className="text-xs text-surface-500 block">فروش عضویت جدید (ماه جاری)</span>
+          <span className="text-xs text-surface-600 dark:text-surface-300 block">فروش عضویت جدید (ماه جاری)</span>
           <div className="flex items-baseline gap-2">
             <span className="text-2xl font-black text-surface-900 dark:text-surface-100">۶۵</span>
-            <span className="text-xs text-green-600 font-bold">+۱۲٪ نسبت به هدف</span>
+            <span className="text-xs text-green-700 dark:text-green-400 font-bold">+۱۲٪ نسبت به هدف</span>
           </div>
         </motion.div>
 
@@ -114,10 +114,10 @@ export default function KpiPage() {
           <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950 flex items-center justify-center text-blue-600">
             <TrendingUp className="w-5 h-5" />
           </div>
-          <span className="text-xs text-surface-500 block">نرخ نگهداشت اعضا</span>
+          <span className="text-xs text-surface-600 dark:text-surface-300 block">نرخ نگهداشت اعضا</span>
           <div className="flex items-baseline gap-2">
             <span className="text-2xl font-black text-surface-900 dark:text-surface-100">۸۲٪</span>
-            <span className="text-xs text-green-600 font-bold">+۵٪ ارتقا</span>
+            <span className="text-xs text-green-700 dark:text-green-400 font-bold">+۵٪ ارتقا</span>
           </div>
         </motion.div>
 

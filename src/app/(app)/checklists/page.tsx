@@ -30,7 +30,7 @@ export default function ChecklistsPage() {
             <ShieldCheck className="w-6 h-6 text-brand-600" />
             چکلیست‌های عملیاتی و ممیزی بهداشت/ایمنی
           </h1>
-          <p className="text-sm text-surface-500 mt-1">
+          <p className="text-sm text-surface-600 dark:text-surface-300 mt-1">
             کنترل دقیق استانداردهای محیطی، بازرسی فنی تجهیزات و پیشگیری از حوادث
           </p>
         </div>
@@ -45,8 +45,8 @@ export default function ChecklistsPage() {
             className={cn(
               "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex-1 whitespace-nowrap",
               activeSection === key
-                ? "bg-white dark:bg-surface-700 text-brand-600 dark:text-brand-400 shadow-sm"
-                : "text-surface-500 hover:text-surface-800 dark:hover:text-surface-200"
+                ? "bg-white dark:bg-surface-700 text-brand-700 dark:text-brand-300 shadow-sm"
+                : "text-surface-600 dark:text-surface-300 hover:text-surface-900 dark:hover:text-white"
             )}
           >
             {label} ({checklists.filter((i) => i.section === key).length})
@@ -58,7 +58,7 @@ export default function ChecklistsPage() {
       <div className="bg-white dark:bg-surface-800 rounded-2xl border border-surface-200 dark:border-surface-700 p-5 space-y-3 shadow-xs">
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-xs text-surface-500 block">وضعیت تکمیل این بخش:</span>
+            <span className="text-xs text-surface-600 dark:text-surface-300 block">وضعیت تکمیل این بخش:</span>
             <span className="text-base font-black text-surface-900 dark:text-surface-100">
               {completedCount} از {sectionItems.length} آیتم تأیید شده
             </span>
@@ -101,11 +101,14 @@ export default function ChecklistsPage() {
                     : "border-surface-200 dark:border-surface-700"
                 )}
               >
-                <div
+                <button
+                  type="button"
+                  role="checkbox"
+                  aria-checked={Boolean(isDone)}
                   onClick={() => toggleChecklistItem(item.id)}
-                  className="flex items-start gap-3 flex-1 cursor-pointer select-none"
+                  className="flex items-start gap-3 flex-1 cursor-pointer select-none text-right focus:outline-none"
                 >
-                  <div
+                  <span
                     className={cn(
                       "w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-all mt-0.5 flex-shrink-0",
                       isDone
@@ -114,36 +117,36 @@ export default function ChecklistsPage() {
                     )}
                   >
                     {isDone && <Check className="w-4 h-4 text-white" />}
-                  </div>
+                  </span>
 
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2 flex-wrap">
+                  <span className="space-y-1 block">
+                    <span className="flex items-center gap-2 flex-wrap">
                       {item.area && (
                         <span className="text-[11px] px-2 py-0.5 rounded-md bg-surface-100 dark:bg-surface-700 text-surface-600 dark:text-surface-300 font-bold">
                           {item.area}
                         </span>
                       )}
                       <RiskBadge risk={item.riskLevel} />
-                    </div>
+                    </span>
 
-                    <p
+                    <span
                       className={cn(
-                        "text-sm font-bold transition-colors",
+                        "block text-sm font-bold transition-colors",
                         isDone
                           ? "text-surface-400 line-through"
                           : "text-surface-800 dark:text-surface-100"
                       )}
                     >
                       {item.label}
-                    </p>
+                    </span>
 
                     {item.criterion && (
-                      <p className="text-xs text-surface-500">
+                      <span className="block text-xs text-surface-600 dark:text-surface-300">
                         معیار پذیرش: {item.criterion}
-                      </p>
+                      </span>
                     )}
-                  </div>
-                </div>
+                  </span>
+                </button>
 
                 <div className="flex items-center gap-2">
                   {isCritical && !isDone && (

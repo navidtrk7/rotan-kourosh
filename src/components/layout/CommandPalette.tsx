@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useCallback, useState, useRef } from "react";
+import { useEffect, useCallback, useState, useRef, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { useAppStore } from "@/lib/store";
 
-const searchItems = [
+const staticPageItems = [
   { label: "صفحه معرفی (لندینگ)", href: "/", category: "صفحات" },
   { label: "داشبورد", href: "/dashboard", category: "صفحات" },
   { label: "چارت سازمانی", href: "/org-chart", category: "صفحات" },
@@ -17,27 +17,41 @@ const searchItems = [
   { label: "نقشه راه تحول", href: "/transformation", category: "صفحات" },
   { label: "اقدامات تحول", href: "/actions", category: "صفحات" },
   { label: "شاخص‌های عملکرد", href: "/kpi", category: "صفحات" },
-  { label: "مدیر اجرایی", href: "/roles/role-em", category: "نقش‌ها" },
-  { label: "مدیر عملیات", href: "/roles/role-om", category: "نقش‌ها" },
-  { label: "مدیر فروش و عضویت", href: "/roles/role-ms", category: "نقش‌ها" },
-  { label: "سرمربی", href: "/roles/role-hc", category: "نقش‌ها" },
-  { label: "جذب لید و سرنخ فروش", href: "/workflows/OW-01", category: "ورکفلوها" },
-  { label: "پاسخگویی سریع و تعیین وقت بازدید", href: "/workflows/OW-02", category: "ورکفلوها" },
-  { label: "بازدید، نیازسنجی و فروش عضویت", href: "/workflows/OW-03", category: "ورکفلوها" },
-  { label: "دریافت وجه و فعالسازی دسترسی", href: "/workflows/OW-04", category: "ورکفلوها" },
-  { label: "آنبوردینگ عضو جدید", href: "/workflows/OW-05", category: "ورکفلوها" },
-  { label: "بازگشایی روزانه", href: "/workflows/OW-11", category: "ورکفلوها" },
 ];
 
 export default function CommandPalette() {
-  const { commandPaletteOpen, setCommandPaletteOpen } = useAppStore();
+  const { commandPaletteOpen, setCommandPaletteOpen, roles, workflows, actions } = useAppStore();
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
-  const filtered = query
-    ? searchItems.filter((item) => item.label.includes(query))
+  const searchItems = useMemo(() => {
+    const roleItems = roles.map((r) => ({
+      label: `${r.title} (${r.code})`,
+      href: `/roles/${r.id}`,
+      category: "نقش‌ها",
+    }));
+    const workflowItems = workflows.map((w) => ({
+      label: `${w.id} — ${w.title}`,
+      href: `/workflows/${w.id}`,
+      category: "ورکفلوها",
+    }));
+    const actionItems = actions.map((a) => ({
+      label: `${a.id} — ${a.title}`,
+      href: `/actions`,
+      category: "اقدامات",
+    }));
+    return [...staticPageItems, ...roleItems, ...workflowItems, ...actionItems];
+  }, [roles, workflows, actions]);
+
+  const normalizedQuery = query.trim().toLowerCase();
+  const filtered = normalizedQuery
+    ? searchItems.filter(
+        (item) =>
+          item.label.toLowerCase().includes(normalizedQuery) ||
+          item.category.toLowerCase().includes(normalizedQuery)
+      )
     : searchItems;
 
   const close = useCallback(() => {
@@ -113,7 +127,7 @@ export default function CommandPalette() {
           )}
           {filtered.map((item, i) => (
             <button
-              key={item.href}
+              key={`${item.category}-${item.href}-${i}`}
               className={`w-full text-right px-3 py-2.5 rounded-lg text-sm transition-colors ${
                 i === selectedIndex
                   ? "bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-400"

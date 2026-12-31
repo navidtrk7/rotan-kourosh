@@ -31,8 +31,8 @@ export default function ViewToggle({ className }: { className?: string }) {
           className={cn(
             "px-3 py-1.5 rounded-md text-sm font-medium transition-all duration-200",
             viewMode === v.value
-              ? "bg-white dark:bg-surface-800 text-brand-700 dark:text-brand-400 shadow-sm"
-              : "text-surface-500 hover:text-surface-700 dark:hover:text-surface-300"
+              ? "bg-white dark:bg-surface-800 text-brand-700 dark:text-brand-300 shadow-sm"
+              : "text-surface-600 dark:text-surface-300 hover:text-surface-900 dark:hover:text-white"
           )}
         >
           {v.label}

@@ -53,13 +53,13 @@ export default function Header() {
 
       {/* Search button */}
       <button
-        className="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-100 dark:bg-surface-700 text-surface-500 text-sm hover:bg-surface-200 dark:hover:bg-surface-600 transition-colors flex-1 max-w-md"
+        className="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-100 dark:bg-surface-700 text-surface-600 dark:text-surface-200 text-sm hover:bg-surface-200 dark:hover:bg-surface-600 transition-colors flex-1 max-w-md"
         onClick={() => setCommandPaletteOpen(true)}
         aria-label="جستجو"
       >
-        <Search className="w-4 h-4" />
+        <Search className="w-4 h-4 text-surface-500 dark:text-surface-300" />
         <span className="hidden sm:inline">جستجو...</span>
-        <kbd className="hidden sm:inline-flex items-center gap-0.5 mr-auto text-[11px] bg-surface-200 dark:bg-surface-600 px-1.5 py-0.5 rounded text-surface-500">
+        <kbd className="hidden sm:inline-flex items-center gap-0.5 mr-auto text-[11px] bg-surface-200 dark:bg-surface-600 px-1.5 py-0.5 rounded text-surface-700 dark:text-surface-200">
           <span>⌘</span>
           <span>K</span>
         </kbd>
@@ -73,9 +73,9 @@ export default function Header() {
           aria-label={darkMode ? "حالت روشن" : "حالت تاریک"}
         >
           {darkMode ? (
-            <Sun className="w-5 h-5 text-surface-400" />
+            <Sun className="w-5 h-5 text-amber-400" />
           ) : (
-            <Moon className="w-5 h-5 text-surface-500" />
+            <Moon className="w-5 h-5 text-surface-600" />
           )}
         </button>
 
@@ -84,7 +84,7 @@ export default function Header() {
           <select
             value={persona}
             onChange={(e) => setPersona(e.target.value as "executive" | "manager" | "employee")}
-            className="appearance-none bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-400 text-sm font-medium px-3 py-2 pr-8 rounded-lg border border-brand-200 dark:border-brand-800 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-500"
+            className="appearance-none bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-400 text-sm font-medium px-3 py-2 pl-8 rounded-lg border border-brand-200 dark:border-brand-800 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-500"
             aria-label="تغییر نقش کاربری"
           >
             <option value="executive">👤 {personaLabels.executive}</option>

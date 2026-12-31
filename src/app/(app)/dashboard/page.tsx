@@ -90,7 +90,7 @@ export default function DashboardPage() {
             size={140}
             strokeWidth={12}
             label="تحول کلی"
-            className="text-white"
+            variant="on-dark"
           />
         </div>
       </motion.div>
@@ -113,8 +113,8 @@ export default function DashboardPage() {
             <p className="text-2xl font-black text-surface-900 dark:text-surface-100">
               {card.value}
             </p>
-            <p className="text-xs text-surface-500 mt-1">
-              {card.label} <span className="text-surface-400">({card.suffix})</span>
+            <p className="text-xs text-surface-600 dark:text-surface-300 mt-1">
+              {card.label} <span className="text-surface-500 dark:text-surface-400">({card.suffix})</span>
             </p>
           </motion.div>
         ))}
@@ -140,11 +140,11 @@ export default function DashboardPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: 0.2 + i * 0.05 }}
-                className="bg-surface-50 dark:bg-surface-750/60 rounded-xl p-3.5 space-y-2 border border-surface-200/60 dark:border-surface-700/60"
+                className="bg-surface-50 dark:bg-surface-900/70 rounded-xl p-3.5 space-y-2 border border-surface-200/80 dark:border-surface-700"
               >
                 <div className="flex items-center gap-2">
-                  <DeptIcon className="w-4 h-4 text-surface-500" />
-                  <h3 className="text-xs font-bold text-surface-800 dark:text-surface-200">
+                  <DeptIcon className="w-4 h-4 text-surface-600 dark:text-surface-300" />
+                  <h3 className="text-xs font-bold text-surface-900 dark:text-surface-100">
                     {dept.title}
                   </h3>
                 </div>
@@ -157,7 +157,7 @@ export default function DashboardPage() {
                       transition={{ duration: 0.8, delay: 0.3 + i * 0.05 }}
                     />
                   </div>
-                  <span className="text-xs font-bold text-surface-700 dark:text-surface-300 min-w-[32px] text-left">
+                  <span className="text-xs font-bold text-surface-800 dark:text-surface-200 min-w-[32px] text-left">
                     {dept.maturityScore}%
                   </span>
                 </div>
@@ -183,8 +183,8 @@ export default function DashboardPage() {
                   className={cn(
                     "px-3 py-1 rounded-lg transition-all",
                     activeRoutinePeriod === p
-                      ? "bg-white dark:bg-surface-800 text-brand-600 dark:text-brand-400 font-bold shadow-xs"
-                      : "text-surface-500 hover:text-surface-800"
+                      ? "bg-white dark:bg-surface-800 text-brand-700 dark:text-brand-300 font-bold shadow-xs"
+                      : "text-surface-600 dark:text-surface-300 hover:text-surface-900 dark:hover:text-white"
                   )}
                 >
                   {p === "daily" ? "روزانه" : p === "weekly" ? "هفتگی" : "ماهانه"}
@@ -197,7 +197,7 @@ export default function DashboardPage() {
             {currentRoutines.map((routine, i) => (
               <div
                 key={i}
-                className="p-3.5 rounded-xl bg-surface-50 dark:bg-surface-750/50 border border-surface-200/70 dark:border-surface-700/70 space-y-1.5"
+                className="p-3.5 rounded-xl bg-surface-50 dark:bg-surface-900/70 border border-surface-200/80 dark:border-surface-700 space-y-1.5"
               >
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-bold text-surface-900 dark:text-surface-100">
@@ -207,11 +207,11 @@ export default function DashboardPage() {
                     {routine.owner}
                   </span>
                 </div>
-                <p className="text-xs text-surface-600 dark:text-surface-400">
+                <p className="text-xs text-surface-600 dark:text-surface-300">
                   {routine.description}
                 </p>
-                <div className="text-[11px] text-surface-400">
-                  <span className="font-semibold text-surface-500">خروجی موردانتظار: </span>
+                <div className="text-[11px] text-surface-500 dark:text-surface-400">
+                  <span className="font-semibold text-surface-700 dark:text-surface-300">خروجی موردانتظار: </span>
                   {routine.output}
                 </div>
               </div>
@@ -225,7 +225,7 @@ export default function DashboardPage() {
             <Award className="w-5 h-5 text-amber-500" />
             کارت امتیازی ۱۰۰ امتیازی پرسنل
           </h2>
-          <p className="text-xs text-surface-500">
+          <p className="text-xs text-surface-600 dark:text-surface-300">
             ضوابط ارزیابی دوره‌ای عملکرد و پاداش پرسنل باشگاه
           </p>
 
@@ -233,13 +233,13 @@ export default function DashboardPage() {
             {performanceScorecard.map((item, i) => (
               <div
                 key={i}
-                className="p-3 rounded-xl bg-surface-50 dark:bg-surface-750/50 border border-surface-200/60 dark:border-surface-700/60 space-y-1"
+                className="p-3 rounded-xl bg-surface-50 dark:bg-surface-900/70 border border-surface-200/80 dark:border-surface-700 space-y-1"
               >
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-surface-800 dark:text-surface-200">{item.category}</span>
+                  <span className="font-bold text-surface-900 dark:text-surface-100">{item.category}</span>
                   <span className="font-black text-brand-600 dark:text-brand-400">{item.weight}٪</span>
                 </div>
-                <p className="text-[11px] text-surface-500 leading-relaxed">{item.criteria}</p>
+                <p className="text-[11px] text-surface-600 dark:text-surface-300 leading-relaxed">{item.criteria}</p>
               </div>
             ))}
           </div>
@@ -266,10 +266,10 @@ export default function DashboardPage() {
                 <div className={`w-10 h-10 rounded-xl ${link.color} flex items-center justify-center`}>
                   <link.icon className="w-5 h-5" />
                 </div>
-                <span className="text-xs font-bold text-surface-700 dark:text-surface-300">
+                <span className="text-xs font-bold text-surface-800 dark:text-surface-200">
                   {link.label}
                 </span>
-                <ArrowLeft className="w-4 h-4 text-surface-300 group-hover:text-brand-500 transition-colors" />
+                <ArrowLeft className="w-4 h-4 text-surface-400 dark:text-surface-500 group-hover:text-brand-500 transition-colors" />
               </Link>
             </motion.div>
           ))}

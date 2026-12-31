@@ -20,32 +20,32 @@ const statusConfig: Record<
 > = {
   "not-started": {
     label: "شروع نشده",
-    className: "bg-surface-100 text-surface-600 dark:bg-surface-700 dark:text-surface-300",
+    className: "bg-surface-100 text-surface-700 dark:bg-surface-700 dark:text-surface-200",
     Icon: CircleDot,
   },
   "in-progress": {
     label: "در حال انجام",
-    className: "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-400",
+    className: "bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-300",
     Icon: Clock,
   },
   blocked: {
     label: "مسدود",
-    className: "bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-400",
+    className: "bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-300",
     Icon: Ban,
   },
   "in-review": {
     label: "در حال بررسی",
-    className: "bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-400",
+    className: "bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
     Icon: Eye,
   },
   done: {
     label: "انجام شده",
-    className: "bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-400",
+    className: "bg-green-50 text-green-800 dark:bg-green-950 dark:text-green-300",
     Icon: CircleCheck,
   },
   overdue: {
     label: "عقب‌افتاده",
-    className: "bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-400 ring-1 ring-red-200 dark:ring-red-800",
+    className: "bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-300 ring-1 ring-red-200 dark:ring-red-800",
     Icon: AlertTriangle,
   },
 };
@@ -79,22 +79,22 @@ const riskConfig: Record<
 > = {
   critical: {
     label: "بحرانی",
-    className: "bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-400",
+    className: "bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-300",
     Icon: AlertCircle,
   },
   high: {
     label: "بالا",
-    className: "bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-400",
+    className: "bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
     Icon: AlertTriangle,
   },
   medium: {
     label: "متوسط",
-    className: "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-400",
+    className: "bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-300",
     Icon: Info,
   },
   low: {
     label: "پایین",
-    className: "bg-green-50 text-green-700 dark:bg-green-950 dark:text-green-400",
+    className: "bg-green-50 text-green-800 dark:bg-green-950 dark:text-green-300",
     Icon: CheckCircle2,
   },
 };

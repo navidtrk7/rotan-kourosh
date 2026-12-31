@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { processGaps } from "@/data/process-gaps";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import { getDisplayStatus, isBlocked, isOverdue, isMissingEvidence } from "@/lib/calculations";
+import { getDisplayStatus, isBlocked, isOverdue, isMissingEvidence, formatPersianDate } from "@/lib/calculations";
 import { useAppStore } from "@/lib/store";
 import type { TransformationAction, ActionStatus, TransformationPhase } from "@/types";
 import { cn } from "@/lib/utils";
@@ -44,6 +44,7 @@ export default function ActionsPage() {
   const [editingStatus, setEditingStatus] = useState<ActionStatus>("not-started");
   const [editingBlocker, setEditingBlocker] = useState("");
   const [editingNextAction, setEditingNextAction] = useState("");
+  const [savedNotice, setSavedNotice] = useState(false);
 
   const filteredActions = actions.filter((action) => {
     const dispStatus = getDisplayStatus(action);
@@ -65,10 +66,11 @@ export default function ActionsPage() {
     setEditingStatus(act.status);
     setEditingBlocker(act.blocker || "");
     setEditingNextAction(act.nextAction || "");
+    setSavedNotice(false);
   };
 
   const handleSaveDrawer = () => {
-    if (!selectedAction) return;
+    if (!selectedAction || !adminMode) return;
     updateAction(selectedAction.id, {
       title: editingTitle,
       progress: Number(editingProgress),
@@ -84,6 +86,8 @@ export default function ActionsPage() {
       blocker: editingBlocker.trim() || undefined,
       nextAction: editingNextAction.trim() || undefined,
     });
+    setSavedNotice(true);
+    setTimeout(() => setSavedNotice(false), 2500);
   };
 
   const handleDelete = (id: string, e: React.MouseEvent) => {
@@ -104,7 +108,7 @@ export default function ActionsPage() {
             <ListTodo className="w-6 h-6 text-brand-600" />
             فهرست اقدامات تحول سازمانی ({actions.length})
           </h1>
-          <p className="text-sm text-surface-500 mt-1">
+          <p className="text-sm text-surface-600 dark:text-surface-300 mt-1">
             پیگیری اقدامات اصلاحی، مسئولین، موعدها، موانع و شواهد اجرا
           </p>
         </div>
@@ -137,7 +141,7 @@ export default function ActionsPage() {
                 "px-3 py-1.5 rounded-xl text-xs font-bold transition-colors",
                 selectedStatus === opt.id
                   ? "bg-brand-600 text-white shadow-xs"
-                  : "bg-surface-100 dark:bg-surface-700 text-surface-600 dark:text-surface-400 hover:bg-surface-200"
+                  : "bg-surface-100 dark:bg-surface-700 text-surface-700 dark:text-surface-200 hover:bg-surface-200 dark:hover:bg-surface-600"
               )}
             >
               {opt.label}
@@ -154,7 +158,7 @@ export default function ActionsPage() {
               "px-3 py-1.5 rounded-xl text-xs font-bold transition-colors",
               selectedPhase === "all"
                 ? "bg-surface-900 text-white dark:bg-surface-100 dark:text-surface-900 shadow-xs"
-                : "bg-surface-100 dark:bg-surface-700 text-surface-600 dark:text-surface-400 hover:bg-surface-200"
+                : "bg-surface-100 dark:bg-surface-700 text-surface-700 dark:text-surface-200 hover:bg-surface-200 dark:hover:bg-surface-600"
             )}
           >
             همه فازها
@@ -167,7 +171,7 @@ export default function ActionsPage() {
                 "px-3 py-1.5 rounded-xl text-xs font-bold transition-colors",
                 selectedPhase === ph
                   ? "bg-surface-900 text-white dark:bg-surface-100 dark:text-surface-900 shadow-xs"
-                  : "bg-surface-100 dark:bg-surface-700 text-surface-600 dark:text-surface-400 hover:bg-surface-200"
+                  : "bg-surface-100 dark:bg-surface-700 text-surface-700 dark:text-surface-200 hover:bg-surface-200 dark:hover:bg-surface-600"
               )}
             >
               فاز {ph}
@@ -224,7 +228,7 @@ export default function ActionsPage() {
                     </h3>
 
                     {gap && (
-                      <p className="text-xs text-surface-500 line-clamp-1">
+                      <p className="text-xs text-surface-600 dark:text-surface-300 line-clamp-1">
                         شکاف مرتبط: {gap.currentProblem}
                       </p>
                     )}
@@ -257,9 +261,9 @@ export default function ActionsPage() {
                     </div>
 
                     {action.dueDate && (
-                      <div className="flex items-center gap-1 text-xs text-surface-400">
+                      <div className="flex items-center gap-1 text-xs text-surface-600 dark:text-surface-300">
                         <Calendar className="w-3 h-3" />
-                        <span>{action.dueDate}</span>
+                        <span>{formatPersianDate(action.dueDate)}</span>
                       </div>
                     )}
 
@@ -315,13 +319,27 @@ export default function ActionsPage() {
               </div>
 
               <div className="space-y-4 text-xs">
+                {savedNotice && (
+                  <div className="flex items-center gap-2 p-3 rounded-xl bg-green-50 dark:bg-green-950/60 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-300 font-bold">
+                    <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+                    <span>تغییرات با موفقیت ذخیره شد.</span>
+                  </div>
+                )}
+
+                {!adminMode && (
+                  <div className="p-3 rounded-xl bg-surface-100 dark:bg-surface-900/60 border border-surface-200 dark:border-surface-700 text-surface-500 font-medium">
+                    حالت فقط‌خواندنی فعال است. برای ویرایش، با نقش مدیر و حالت ادمین وارد شوید.
+                  </div>
+                )}
+
                 <div>
                   <label className="block font-bold mb-1">عنوان اقدام</label>
                   <input
                     type="text"
+                    disabled={!adminMode}
                     value={editingTitle}
                     onChange={(e) => setEditingTitle(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-750 font-bold text-sm"
+                    className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900/60 font-bold text-sm disabled:opacity-70"
                   />
                 </div>
 
@@ -329,9 +347,10 @@ export default function ActionsPage() {
                   <div>
                     <label className="block font-bold mb-1">وضعیت کنونی</label>
                     <select
+                      disabled={!adminMode}
                       value={editingStatus}
                       onChange={(e) => setEditingStatus(e.target.value as ActionStatus)}
-                      className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-750 font-medium"
+                      className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900/60 font-medium disabled:opacity-70"
                     >
                       <option value="not-started">شروع نشده</option>
                       <option value="in-progress">در حال انجام</option>
@@ -348,9 +367,10 @@ export default function ActionsPage() {
                       min="0"
                       max="100"
                       step="5"
+                      disabled={!adminMode}
                       value={editingProgress}
                       onChange={(e) => setEditingProgress(Number(e.target.value))}
-                      className="w-full mt-2 accent-brand-500"
+                      className="w-full mt-2 accent-brand-500 disabled:opacity-60"
                     />
                   </div>
                 </div>
@@ -359,10 +379,11 @@ export default function ActionsPage() {
                   <label className="block font-bold mb-1">مانع یا چالش (Blocker)</label>
                   <input
                     type="text"
+                    disabled={!adminMode}
                     placeholder="در صورت وجود مانع وارد کنید"
                     value={editingBlocker}
                     onChange={(e) => setEditingBlocker(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-750 text-red-600"
+                    className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900/60 text-red-600 disabled:opacity-70"
                   />
                 </div>
 
@@ -370,30 +391,35 @@ export default function ActionsPage() {
                   <label className="block font-bold mb-1">اقدام بعدی (Next Action)</label>
                   <input
                     type="text"
+                    disabled={!adminMode}
                     placeholder="اقدام بعدی برای پیشبرد کار"
                     value={editingNextAction}
                     onChange={(e) => setEditingNextAction(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-750"
+                    className="w-full p-2.5 rounded-xl border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-900/60 disabled:opacity-70"
                   />
                 </div>
 
-                <div className="pt-3 flex items-center justify-between border-t border-surface-200 dark:border-surface-700">
-                  <button
-                    onClick={handleSaveDrawer}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 text-white font-bold hover:bg-brand-700 shadow-sm"
-                  >
-                    <Check className="w-4 h-4" />
-                    <span>ذخیره تغییرات</span>
-                  </button>
+                {adminMode && (
+                  <div className="pt-3 flex items-center justify-between border-t border-surface-200 dark:border-surface-700">
+                    <button
+                      type="button"
+                      onClick={handleSaveDrawer}
+                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 text-white font-bold hover:bg-brand-700 shadow-sm"
+                    >
+                      <Check className="w-4 h-4" />
+                      <span>ذخیره تغییرات</span>
+                    </button>
 
-                  <button
-                    onClick={(e) => handleDelete(selectedAction.id, e)}
-                    className="flex items-center gap-1 text-red-600 hover:text-red-700 font-bold px-3 py-2 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/40"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                    <span>حذف اقدام</span>
-                  </button>
-                </div>
+                    <button
+                      type="button"
+                      onClick={(e) => handleDelete(selectedAction.id, e)}
+                      className="flex items-center gap-1 text-red-600 hover:text-red-700 font-bold px-3 py-2 rounded-xl hover:bg-red-50 dark:hover:bg-red-950/40"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                      <span>حذف اقدام</span>
+                    </button>
+                  </div>
+                )}
               </div>
             </motion.div>
           </>

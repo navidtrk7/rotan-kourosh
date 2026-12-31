@@ -6,6 +6,7 @@ interface ProgressRingProps {
   strokeWidth?: number;
   className?: string;
   label?: string;
+  variant?: "default" | "on-dark";
 }
 
 export default function ProgressRing({
@@ -14,12 +15,21 @@ export default function ProgressRing({
   strokeWidth = 10,
   className = "",
   label,
+  variant = "default",
 }: ProgressRingProps) {
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (value / 100) * circumference;
 
+  const isOnDark = variant === "on-dark";
+
   const getColor = (v: number) => {
+    if (isOnDark) {
+      if (v >= 75) return "#6ee7b7";
+      if (v >= 50) return "#ffffff";
+      if (v >= 25) return "#fde047";
+      return "#fda4af";
+    }
     if (v >= 75) return "var(--color-success)";
     if (v >= 50) return "var(--color-info)";
     if (v >= 25) return "var(--color-warning)";
@@ -46,7 +56,7 @@ export default function ProgressRing({
           fill="none"
           stroke="currentColor"
           strokeWidth={strokeWidth}
-          className="text-surface-200 dark:text-surface-700"
+          className={isOnDark ? "text-white/25" : "text-surface-200 dark:text-surface-700"}
         />
         {/* Progress circle */}
         <circle
@@ -69,11 +79,25 @@ export default function ProgressRing({
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-2xl font-bold text-surface-900 dark:text-surface-100">
+        <span
+          className={
+            isOnDark
+              ? "text-3xl font-black text-white drop-shadow-xs"
+              : "text-2xl font-bold text-surface-900 dark:text-surface-100"
+          }
+        >
           {value}%
         </span>
         {label && (
-          <span className="text-[11px] text-surface-500 mt-0.5">{label}</span>
+          <span
+            className={
+              isOnDark
+                ? "text-xs font-medium text-brand-50 mt-0.5"
+                : "text-[11px] text-surface-600 dark:text-surface-300 mt-0.5"
+            }
+          >
+            {label}
+          </span>
         )}
       </div>
     </div>

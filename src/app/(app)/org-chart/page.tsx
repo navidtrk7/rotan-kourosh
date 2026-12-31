@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState, useMemo } from "react";
+import { useCallback, useEffect, useState, useMemo } from "react";
 import {
   ReactFlow,
   Controls,
@@ -16,8 +16,8 @@ import {
 import "@xyflow/react/dist/style.css";
 import { motion, AnimatePresence } from "motion/react";
 import { X } from "lucide-react";
-import { roles } from "@/data/roles";
 import { people } from "@/data/people";
+import type { Role } from "@/types";
 import ViewToggle from "@/components/ui/ViewToggle";
 import { useAppStore } from "@/lib/store";
 import * as LucideIcons from "lucide-react";
@@ -27,7 +27,7 @@ function getRoleIcon(iconName?: string) {
   return ((LucideIcons as unknown) as Record<string, React.ElementType>)[iconName] || LucideIcons.User;
 }
 
-function OrgNode({ data }: { data: { role: typeof roles[0]; person?: typeof people[0]; isNew?: boolean; isRemoved?: boolean; isChanged?: boolean } }) {
+function OrgNode({ data }: { data: { role: Role; person?: typeof people[0]; isNew?: boolean; isRemoved?: boolean; isChanged?: boolean } }) {
   const { role, person, isNew, isRemoved, isChanged } = data;
   const Icon = getRoleIcon(role.icon);
 
@@ -72,14 +72,14 @@ function OrgNode({ data }: { data: { role: typeof roles[0]; person?: typeof peop
 
 const nodeTypes = { orgNode: OrgNode };
 
-function buildOrgChart() {
+function buildOrgChart(rolesList: Role[]) {
   const nodes: Node[] = [];
   const edges: Edge[] = [];
 
   const levelMap: Record<string, number> = {};
   const childrenCount: Record<string, string[]> = {};
 
-  roles.forEach((r) => {
+  rolesList.forEach((r) => {
     if (r.reportsTo) {
       if (!childrenCount[r.reportsTo]) childrenCount[r.reportsTo] = [];
       childrenCount[r.reportsTo].push(r.id);
@@ -88,7 +88,7 @@ function buildOrgChart() {
 
   function getLevel(roleId: string): number {
     if (levelMap[roleId] !== undefined) return levelMap[roleId];
-    const role = roles.find((r) => r.id === roleId);
+    const role = rolesList.find((r) => r.id === roleId);
     if (!role || !role.reportsTo) {
       levelMap[roleId] = 0;
       return 0;
@@ -97,10 +97,10 @@ function buildOrgChart() {
     return levelMap[roleId];
   }
 
-  roles.forEach((r) => getLevel(r.id));
+  rolesList.forEach((r) => getLevel(r.id));
 
-  const levelGroups: Record<number, typeof roles> = {};
-  roles.forEach((r) => {
+  const levelGroups: Record<number, Role[]> = {};
+  rolesList.forEach((r) => {
     const lvl = levelMap[r.id];
     if (!levelGroups[lvl]) levelGroups[lvl] = [];
     levelGroups[lvl].push(r);
@@ -137,16 +137,24 @@ function buildOrgChart() {
 }
 
 export default function OrgChartPage() {
-  const { nodes: initialNodes, edges: initialEdges } = useMemo(() => buildOrgChart(), []);
-  const [nodes, , onNodesChange] = useNodesState(initialNodes);
-  const [edges, , onEdgesChange] = useEdgesState(initialEdges);
-  const [selectedRole, setSelectedRole] = useState<typeof roles[0] | null>(null);
-  const viewMode = useAppStore((s) => s.viewMode);
+  const roles = useAppStore((s) => s.roles);
+  const { nodes: computedNodes, edges: computedEdges } = useMemo(() => buildOrgChart(roles), [roles]);
+  const [nodes, setNodes, onNodesChange] = useNodesState(computedNodes);
+  const [edges, setEdges, onEdgesChange] = useEdgesState(computedEdges);
+  const [selectedRole, setSelectedRole] = useState<Role | null>(null);
 
-  const onNodeClick = useCallback((_: React.MouseEvent, node: Node) => {
-    const role = roles.find((r) => r.id === node.id);
-    if (role) setSelectedRole(role);
-  }, []);
+  useEffect(() => {
+    setNodes(computedNodes);
+    setEdges(computedEdges);
+  }, [computedNodes, computedEdges, setNodes, setEdges]);
+
+  const onNodeClick = useCallback(
+    (_: React.MouseEvent, node: Node) => {
+      const role = roles.find((r) => r.id === node.id);
+      if (role) setSelectedRole(role);
+    },
+    [roles]
+  );
 
   return (
     <div className="max-w-7xl mx-auto">

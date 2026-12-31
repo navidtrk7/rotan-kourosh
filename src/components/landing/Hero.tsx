@@ -1,17 +1,12 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowLeft, MousePointerClick, Sparkles } from "lucide-react";
+import { useAppStore } from "@/lib/store";
+import { calculateOverallProgress } from "@/lib/calculations";
 import { Counter, easeOutExpo, fa } from "./shared";
-
-const heroStats = [
-  { value: 24, suffix: "", label: "ورکفلوی عملیاتی مستند" },
-  { value: 13, suffix: "", label: "نقش سازمانی با شرح وظایف" },
-  { value: 42, suffix: "", label: "فرایند در ماتریس RACI" },
-  { value: 39, suffix: "", label: "آیتم چکلیست اجرایی" },
-];
 
 /** مواضع قطعی ذرات برای جلوگیری از ناسازگاری SSR */
 function useParticles(count: number) {
@@ -29,9 +24,36 @@ function useParticles(count: number) {
   );
 }
 
-export default function Hero({ progress }: { progress: number }) {
+export default function Hero({
+  progress: initialProgress,
+  initialCounts,
+}: {
+  progress: number;
+  initialCounts?: {
+    workflows: number;
+    roles: number;
+    raci: number;
+    checklists: number;
+  };
+}) {
   const heroRef = useRef<HTMLElement>(null);
   const particles = useParticles(26);
+  const prefersReducedMotion = useReducedMotion();
+  const hydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+
+  const { actions, workflows, roles, raciEntries, checklists } = useAppStore();
+
+  const progress = hydrated ? calculateOverallProgress(actions) : initialProgress;
+  const heroStats = [
+    { value: hydrated ? workflows.length : (initialCounts?.workflows ?? 24), suffix: "", label: "ورکفلوی عملیاتی مستند" },
+    { value: hydrated ? roles.length : (initialCounts?.roles ?? 13), suffix: "", label: "نقش سازمانی با شرح وظایف" },
+    { value: hydrated ? raciEntries.length : (initialCounts?.raci ?? 42), suffix: "", label: "فرایند در ماتریس RACI" },
+    { value: hydrated ? checklists.length : (initialCounts?.checklists ?? 39), suffix: "", label: "آیتم چکلیست اجرایی" },
+  ];
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -61,25 +83,33 @@ export default function Hero({ progress }: { progress: number }) {
 
       {/* هاله‌های نور شناور (Aurora) */}
       <motion.div
-        style={{ scale: glowScale }}
+        style={prefersReducedMotion ? undefined : { scale: glowScale }}
         className="absolute inset-0 pointer-events-none"
         aria-hidden
       >
         <motion.div
-          animate={{
-            x: [0, 50, -30, 0],
-            y: [0, -35, 25, 0],
-            scale: [1, 1.18, 0.94, 1],
-          }}
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : {
+                  x: [0, 50, -30, 0],
+                  y: [0, -35, 25, 0],
+                  scale: [1, 1.18, 0.94, 1],
+                }
+          }
           transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
           className="absolute top-[-12%] left-[8%] w-[42rem] h-[42rem] rounded-full bg-brand-500/25 blur-[130px]"
         />
         <motion.div
-          animate={{
-            x: [0, -45, 30, 0],
-            y: [0, 30, -25, 0],
-            scale: [1, 0.9, 1.15, 1],
-          }}
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : {
+                  x: [0, -45, 30, 0],
+                  y: [0, 30, -25, 0],
+                  scale: [1, 0.9, 1.15, 1],
+                }
+          }
           transition={{
             duration: 26,
             repeat: Infinity,
@@ -89,37 +119,43 @@ export default function Hero({ progress }: { progress: number }) {
           className="absolute bottom-[-18%] right-[4%] w-[36rem] h-[36rem] rounded-full bg-emerald-400/12 blur-[120px]"
         />
         <motion.div
-          animate={{ opacity: [0.35, 0.7, 0.35], scale: [1, 1.1, 1] }}
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : { opacity: [0.35, 0.7, 0.35], scale: [1, 1.1, 1] }
+          }
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
           className="absolute top-[30%] right-[32%] w-[22rem] h-[22rem] rounded-full bg-amber-400/8 blur-[110px]"
         />
       </motion.div>
 
       {/* ذرات معلق */}
-      <div className="absolute inset-0 pointer-events-none" aria-hidden>
-        {particles.map((p, i) => (
-          <motion.span
-            key={i}
-            className="absolute rounded-full bg-brand-200/70"
-            style={{
-              left: `${p.left}%`,
-              top: `${p.top}%`,
-              width: p.size,
-              height: p.size,
-            }}
-            animate={{
-              y: [0, -p.drift, 0],
-              opacity: [0.15, 0.8, 0.15],
-            }}
-            transition={{
-              duration: p.duration,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: p.delay,
-            }}
-          />
-        ))}
-      </div>
+      {!prefersReducedMotion && (
+        <div className="absolute inset-0 pointer-events-none" aria-hidden>
+          {particles.map((p, i) => (
+            <motion.span
+              key={i}
+              className="absolute rounded-full bg-brand-200/70"
+              style={{
+                left: `${p.left}%`,
+                top: `${p.top}%`,
+                width: p.size,
+                height: p.size,
+              }}
+              animate={{
+                y: [0, -p.drift, 0],
+                opacity: [0.15, 0.8, 0.15],
+              }}
+              transition={{
+                duration: p.duration,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: p.delay,
+              }}
+            />
+          ))}
+        </div>
+      )}
 
       {/* محتوای اصلی */}
       <motion.div
@@ -137,24 +173,24 @@ export default function Hero({ progress }: { progress: number }) {
             پلتفرم مدیریت تحول باشگاه کوروش — برنامه گذار از سنتی به مدرن
           </motion.div>
 
-          <div className="space-y-3">
-            <motion.h1
+          <h1 className="space-y-3">
+            <motion.span
               initial={{ opacity: 0, y: 26 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.12, ease: easeOutExpo }}
-              className="text-2xl md:text-4xl font-bold text-white/70"
+              className="block text-2xl md:text-4xl font-bold text-white/70"
             >
               از دفترچه‌های کاغذی و تصمیم‌های شفاهی…
-            </motion.h1>
-            <motion.h1
+            </motion.span>
+            <motion.span
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.28, ease: easeOutExpo }}
-              className="text-4xl md:text-6xl font-black leading-[1.3] bg-gradient-to-l from-brand-200 via-emerald-300 to-amber-200 bg-clip-text text-transparent"
+              className="block text-4xl md:text-6xl font-black leading-[1.3] bg-gradient-to-l from-brand-200 via-emerald-300 to-amber-200 bg-clip-text text-transparent"
             >
               به سازمانی مدرن، مستند و داده‌محور
-            </motion.h1>
-          </div>
+            </motion.span>
+          </h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}

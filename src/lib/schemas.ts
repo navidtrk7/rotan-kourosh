@@ -20,7 +20,7 @@ const workflowCategorySchema = z.enum(["member-revenue", "daily-ops", "support-c
 const riskLevelSchema = z.enum(["critical", "high", "medium", "low"]);
 const stepTypeSchema = z.enum(["start", "task", "decision", "control", "end"]);
 const actionStatusSchema = z.enum(["not-started", "in-progress", "blocked", "in-review", "done"]);
-const raciValueSchema = z.enum(["A", "R", "C", "I"]).nullable();
+const raciValueSchema = z.enum(["A", "R", "C", "I", "A/R"]).nullable();
 const checklistSectionSchema = z.enum(["opening", "during-shift", "closing", "weekly"]);
 const evidenceTypeSchema = z.enum(["file", "link", "note"]);
 
@@ -139,7 +139,7 @@ export function validateRaciEntry(entry: z.infer<typeof raciEntrySchema>): {
 } {
   const errors: string[] = [];
   const accountables = Object.entries(entry.assignments).filter(
-    ([, v]) => v === "A"
+    ([, v]) => v === "A" || v === "A/R"
   );
 
   if (accountables.length === 0) {

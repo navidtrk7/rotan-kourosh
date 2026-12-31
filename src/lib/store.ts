@@ -88,11 +88,21 @@ export const useAppStore = create<AppState>()(
       setViewMode: (mode) => set({ viewMode: mode }),
 
       persona: "executive",
-      setPersona: (persona) => set({ persona }),
+      setPersona: (persona) =>
+        set((s) => ({
+          persona,
+          adminMode: persona === "employee" ? false : s.adminMode,
+        })),
 
       adminMode: true,
-      setAdminMode: (admin) => set({ adminMode: admin }),
-      toggleAdminMode: () => set((s) => ({ adminMode: !s.adminMode })),
+      setAdminMode: (admin) =>
+        set((s) => ({
+          adminMode: s.persona === "employee" ? false : admin,
+        })),
+      toggleAdminMode: () =>
+        set((s) => ({
+          adminMode: s.persona === "employee" ? false : !s.adminMode,
+        })),
 
       sidebarOpen: false,
       setSidebarOpen: (open) => set({ sidebarOpen: open }),
